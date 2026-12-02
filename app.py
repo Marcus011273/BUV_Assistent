@@ -22,7 +22,7 @@ from modules.protocol_model import (
     ensure_protocol_shape,
 )
 from modules.storage import build_base_filename, load_protocol_from_bytes, protocol_to_json_bytes
-from modules.word_export import create_word_document
+from modules.word_export import create_word_document, extend_word_document
 
 
 st.set_page_config(page_title="BUV-Protokoll", page_icon="📝", layout="wide")
@@ -598,6 +598,19 @@ with tabs[2]:
 
     doppel = protocol["doppel_buv"]
 
+    st.subheader("Vorheriges Beratungsprotokoll übernehmen (optional)")
+    st.file_uploader(
+        "Word-Protokoll der Einzel-BUV hochladen (.docx)",
+        type=["docx"],
+        key="previous_einzel_docx",
+        help="Wird erst beim kombinierten Word-Export verwendet; die Einzel-BUV bleibt unverändert.",
+    )
+    st.caption(
+        "Der Upload ergänzt **nicht** automatisch die Eingabemaske. "
+        "Trage die Ergebnisse der Doppel-BUV wie gewohnt ein. "
+        "Im Reiter Export kannst du dann das bestehende Word-Protokoll fortschreiben."
+    )
+
     st.subheader("Gemeinsamer Entwurf für beide Stunden")
 
     uploaded_doppel_combined = st.file_uploader(
@@ -800,36 +813,54 @@ with tabs[4]:
 
     base_name = build_base_filename(protocol)
 
-    st.write("Lade hier deinen lokalen Arbeitsstand oder das Word-Protokoll herunter.")
+    st.write("Lade deinen lokalen Arbeitsstand oder das Word-Protokoll herunter.")
 
-    c1, c2 = st.columns(2)
+    st.download_button(
+        "JSON-Arbeitsstand herunterladen",
+        data=protocol_to_json_bytes(protocol),
+        file_name=f"{base_name}_arbeitsstand.json",
+        mime="application/json",
+        use_container_width=True,
+    )
 
-    with c1:
-        st.download_button(
-            "JSON-Arbeitsstand herunterladen",
-            data=protocol_to_json_bytes(protocol),
-            file_name=f"{base_name}_arbeitsstand.json",
-            mime="application/json",
-            use_container_width=True,
+    previous_docx = st.session_state.get("previous_einzel_docx")
+    export_options = ["Neues Word-Protokoll erstellen"]
+    if previous_docx is not None:
+        export_options.append("Einzel-BUV-Dokument um Doppel-BUV ergänzen")
+
+    export_mode = st.radio("Art des Word-Exports", export_options, key="word_export_mode")
+    if previous_docx is None:
+        st.caption(
+            "Für einen kombinierten Export zuerst im Reiter Doppel-BUV "
+            "das vorherige Einzel-BUV-Word-Protokoll hochladen."
         )
 
-    with c2:
-        try:
-            docx_bytes = create_word_document(protocol)
-
-            st.download_button(
-                "Word-Protokoll herunterladen",
-                data=docx_bytes,
-                file_name=f"{base_name}_protokoll.docx",
-                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                use_container_width=True,
+    try:
+        if export_mode == "Einzel-BUV-Dokument um Doppel-BUV ergänzen":
+            docx_bytes = extend_word_document(previous_docx.getvalue(), protocol)
+            output_filename = f"{base_name}_einzel_und_doppel_buv.docx"
+            st.success(
+                "Das hochgeladene Word-Protokoll wurde als Grundlage verwendet. "
+                "Die Einzel-BUV bleibt erhalten; die Doppel-BUV wurde ergänzt."
             )
+        else:
+            docx_bytes = create_word_document(protocol)
+            output_filename = f"{base_name}_protokoll.docx"
 
-        except Exception as exc:
-            st.error(f"Word-Export fehlgeschlagen: {exc}")
+        st.download_button(
+            "Word-Protokoll herunterladen",
+            data=docx_bytes,
+            file_name=output_filename,
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            use_container_width=True,
+        )
+    except Exception as exc:
+        st.error(f"Word-Export fehlgeschlagen: {exc}")
 
     st.info(
-        "Hinweis: Das Word-Dokument enthält offene Felder für die Zielvereinbarungen des LAA."
+        "Das Originaldokument wird nicht verändert. Vorhandene Einträge zur "
+        "Einzel-BUV bleiben erhalten. Bitte das kombinierte Dokument vor dem "
+        "Weitergeben prüfen."
     )
 
 
