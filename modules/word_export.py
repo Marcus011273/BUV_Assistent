@@ -870,3 +870,235 @@ def _remove_table_borders(table) -> None:
 def _clear_cell(cell) -> None:
     for paragraph in cell.paragraphs:
         paragraph.clear()
+
+# ---------------------------------------------------------------------------
+# Fortschreibung eines bereits ausgegebenen Einzel-BUV-Word-Protokolls
+# ---------------------------------------------------------------------------
+
+def extend_word_document(existing_docx: bytes, protocol: Dict[str, Any]) -> bytes:
+    """Ergänzt die Doppel-BUV im ORIGINAL-DOCX, ohne die Einzel-BUV neu zu erzeugen.
+
+    Schutzmaßnahmen: nicht unterstützte Vorlagen, abweichende LAA und bereits
+    ausgefüllte Doppel-BUV-Abschnitte werden abgewiesen. Das Original bleibt
+    unverändert; die Funktion gibt eine neue DOCX-Datei zurück.
+    """
+    from copy import deepcopy
+
+    try:
+        doc = Document(BytesIO(existing_docx))
+    except Exception as exc:
+        raise ValueError("Die hochgeladene Datei ist kein lesbares Word-Dokument (.docx).") from exc
+
+    stammdaten = protocol.get("stammdaten", {})
+    doppel = protocol.get("doppel_buv", {})
+
+    def heading(text):
+        matches = [p for p in doc.paragraphs if p.text.strip() == text]
+        if len(matches) != 1:
+            raise ValueError(
+                f"Die Überschrift '{text}' konnte nicht eindeutig gefunden werden. "
+                "Bitte ein mit diesem BUV-Assistenten erstelltes Einzel-BUV-Protokoll hochladen."
+            )
+        return matches[0]
+
+    def between_elements(start_el, end_el):
+        node = start_el.getnext()
+        while node is not None and node is not end_el:
+            next_node = node.getnext()
+            yield node
+            node = next_node
+        if node is None:
+            raise ValueError("Die erwartete Abschnittsreihenfolge fehlt im Word-Dokument.")
+
+    def put_new_blocks(before, blocks):
+        for item in blocks:
+            before.addprevious(deepcopy(item))
+
+    def add_after(anchor, blocks):
+        for item in blocks:
+            new = deepcopy(item)
+            anchor.addnext(new)
+            anchor = new
+
+    # Namen abgleichen, damit nicht versehentlich ein falsches LAA-Dokument
+    # überschrieben/ergänzt wird. Fehlende Namen werden nicht still akzeptiert.
+    old_name_lines = [p for p in doc.paragraphs if p.text.strip().startswith("Name LAA:")]
+    if len(old_name_lines) != 1:
+        raise ValueError("Im Word-Protokoll fehlt ein eindeutig erkennbarer Name des LAA.")
+    old_name = old_name_lines[0].text.split(":", 1)[1].strip()
+    new_name = clean_text(stammdaten.get("laa_name", "")).strip()
+    normalize = lambda v: " ".join(v.casefold().split())
+    if not new_name or not old_name or normalize(new_name) != normalize(old_name):
+        raise ValueError(
+            f"Die Namen stimmen nicht überein (Word: '{old_name}', "
+            f"Maske: '{new_name}'). Bitte das richtige Protokoll verwenden."
+        )
+
+    old_title = next((p.text.strip() for p in doc.paragraphs
+                      if "Besondere Unterrichtsvorbereitung" in p.text), "")
+    old_number = re.match(r"^\s*(\d+)\s*\.\s*Besondere Unterrichtsvorbereitung", old_title)
+    new_number = clean_text(stammdaten.get("buv_nummer", "")).strip()
+    if old_number and new_number and old_number.group(1) != new_number:
+        raise ValueError(
+            f"Die BUV-Nummern stimmen nicht überein "
+            f"(Word: {old_number.group(1)}, Maske: {new_number})."
+        )
+
+    # Bestehenden Einzel-BUV-Teil strikt unverändert belassen.
+    einzel_heading = heading("Einzel-BUV")
+    doppel_heading = heading("Doppel-BUV")
+    erzieh_heading = heading("Erzieherische Kompetenz")
+    summary_heading = heading("Zusammenfassung zur Weiterarbeit")
+    goals_heading = heading("Zielvereinbarungen des LAA")
+
+    # Bereits eingetragene Doppel-BUV-Inhalte NICHT still ersetzen.
+    existing_doppel = list(between_elements(doppel_heading._p, erzieh_heading._p))
+    paragraphs = ["".join(t.text or "" for t in node.iter(qn("w:t"))).strip() for node in existing_doppel]
+    # Normalerweise nur Unterüberschriften, leere Werte und Platzhalterstriche.
+    # Texte in Beobachtungstabellen oder Analysen gelten als bereits befüllt.
+    allowed = {
+        "Doppel-BUV – 1. Stunde", "Doppel-BUV – 2. Stunde",
+        "Fach / Klasse:", "Thema:",
+        "Kurzanalyse des Entwurfs – Doppel-BUV – 1. Stunde",
+        "Kurzanalyse des Entwurfs – Doppel-BUV – 2. Stunde",
+        "Unterrichtskompetenz – Beobachtungen – Doppel-BUV – 1. Stunde",
+        "Unterrichtskompetenz – Beobachtungen – Doppel-BUV – 2. Stunde",
+        "—", "",
+    }
+    if any(t not in allowed for t in paragraphs):
+        raise ValueError(
+            "Das hochgeladene Dokument enthält bereits Einträge im Doppel-BUV-Bereich. "
+            "Aus Sicherheitsgründen wird nichts überschrieben. Bitte das ursprüngliche "
+            "Einzel-BUV-Dokument hochladen."
+        )
+
+    has_new_doppel_data = any(
+        clean_text(doppel.get(key, ""))
+        for key in ["datum", "zusammenfassung_weiterarbeit", "zielvereinbarungen_laa"]
+    ) or any(
+        clean_text(doppel.get(k, {}).get(field, ""))
+        for k in ("stunde_1", "stunde_2")
+        for field in ("fach", "klasse", "thema", "entwurf_analyse")
+    ) or any(
+        any(clean_text(v) for v in obs.values() if isinstance(v, (str, list)))
+        for k in ("stunde_1", "stunde_2")
+        for obs in doppel.get(k, {}).get("beobachtungen", {}).values()
+        if isinstance(obs, dict)
+    )
+    if not has_new_doppel_data:
+        raise ValueError("In der Maske sind noch keine Angaben zur Doppel-BUV vorhanden.")
+
+    # Vorhandenes Dokument bleibt der Ausgangspunkt, neue Inhalte stammen
+    # aus denselben Export-Formatierungsfunktionen wie beim normalen Export.
+    generated = Document(BytesIO(create_word_document(protocol)))
+
+    def new_heading(text):
+        matches = [p for p in generated.paragraphs if p.text.strip() == text]
+        if len(matches) != 1:
+            raise ValueError(f"Interner Exportfehler: Abschnitt '{text}' fehlt.")
+        return matches[0]
+
+    # Nur die noch LEEREN Vorlagenblöcke zur Doppel-BUV austauschen.
+    for node in existing_doppel:
+        node.getparent().remove(node)
+    new_start = new_heading("Doppel-BUV")
+    new_end = new_heading("Erzieherische Kompetenz")
+    put_new_blocks(erzieh_heading._p, list(between_elements(new_start._p, new_end._p)))
+
+    # Ausschließlich bisher leere Stammdaten-Felder zur Doppel-BUV ausfüllen.
+    sd = doppel
+    def fach_klasse(stunde):
+        return _join_nonempty([stunde.get("fach", ""), stunde.get("klasse", "")], " / ")
+
+    values = {
+        "Datum Doppel-BUV": sd.get("datum", ""),
+        "Fach / Klasse Doppel-BUV, 1. Stunde": fach_klasse(sd.get("stunde_1", {})),
+        "Thema Doppel-BUV, 1. Stunde": sd.get("stunde_1", {}).get("thema", ""),
+        "Fach / Klasse Doppel-BUV, 2. Stunde": fach_klasse(sd.get("stunde_2", {})),
+        "Thema Doppel-BUV, 2. Stunde": sd.get("stunde_2", {}).get("thema", ""),
+    }
+    for label, value in values.items():
+        rows = [p for p in doc.paragraphs if p.text.startswith(label + ":")]
+        if len(rows) != 1:
+            raise ValueError(f"Stammdatenfeld '{label}' fehlt oder ist doppelt vorhanden.")
+        prior = rows[0].text.partition(":")[2].strip()
+        value = clean_text(value).strip()
+        if prior and value and prior != value:
+            raise ValueError(f"Das Feld '{label}' enthält bereits abweichende Angaben.")
+        if not prior and value:
+            run = rows[0].add_run(value)
+            _format_run(run, size=10.5)
+
+    # Doppel-BUV-Zusammenfassung in ihren vorgesehenen Abschnitt einfügen.
+    doppel_summary = heading("Besprechung der Doppel-BUV")
+    after_summary = list(between_elements(doppel_summary._p, goals_heading._p))
+    if any("".join(t.text or "" for t in node.iter(qn("w:t"))).strip() not in ("", "—") for node in after_summary):
+        raise ValueError("Das Word-Dokument enthält bereits eine Doppel-BUV-Zusammenfassung.")
+    for node in after_summary:
+        node.getparent().remove(node)
+    summary_text = clean_text(doppel.get("zusammenfassung_weiterarbeit", ""))
+    if summary_text:
+        temp = Document()
+        for line in _to_lines(summary_text):
+            _add_bullet(temp, line)
+        add_after(doppel_summary._p, list(temp.element.body)[:-1])
+
+    # Zielvereinbarungen aus der Einzel-BUV (inkl. späterer handschriftlicher
+    # Ergänzungen im DOCX) bleiben exakt erhalten.
+    doppel_goals = heading("Zur Doppel-BUV")
+    goal_text = clean_text(doppel.get("zielvereinbarungen_laa", ""))
+    if goal_text:
+        # Die Vorlage enthält vier leere Zeilen "- ". Nur diese entfernen.
+        node = doppel_goals._p.getnext()
+        while node is not None and node.tag == qn("w:p"):
+            next_node = node.getnext()
+            current = "".join(t.text or "" for t in node.iter(qn("w:t"))).strip()
+            if current not in ("", "-"):
+                raise ValueError("Bei den Zielvereinbarungen zur Doppel-BUV stehen bereits Einträge.")
+            node.getparent().remove(node)
+            node = next_node
+        temp = Document()
+        _add_multiline_text(temp, goal_text)
+        add_after(doppel_goals._p, list(temp.element.body)[:-1])
+
+    # Die kompetenzübergreifenden Felder haben im Datenmodell keine getrennte
+    # Einzel-/Doppel-BUV-Version. Daher NICHT die früheren Einträge ersetzen:
+    # Neue Angaben als explizit gekennzeichnete Ergänzung übernehmen.
+    competencies = protocol.get("kompetenzen", {})
+    erz = competencies.get("erzieherische_kompetenz", {})
+    new_pos = clean_text(erz.get("positive_feststellungen", ""))
+    new_ber = clean_text(erz.get("beratungspunkte", ""))
+    new_sach = clean_text(competencies.get("handlungs_und_sachkompetenz", ""))
+    new_school = clean_text(competencies.get("einbringen_schule_und_seminar", ""))
+    if any((new_pos, new_ber, new_sach, new_school)):
+        extra = Document()
+        _add_section_heading(extra, "Ergänzende Kompetenzeinschätzungen zur Doppel-BUV")
+        if new_pos or new_ber:
+            _add_criteria_box(extra, "Erzieherische Kompetenz – Doppel-BUV", [
+                ("Positive Feststellungen", new_pos), ("Beratungspunkte", new_ber)
+            ])
+        if new_sach:
+            _add_text_section_if_present(extra, "Handlungs- und Sachkompetenz – Doppel-BUV", new_sach)
+        if new_school:
+            _add_text_section_if_present(extra, "Einbringen in Schule und Seminar – Doppel-BUV", new_school)
+        put_new_blocks(summary_heading._p, list(extra.element.body)[:-1])
+
+    # Auch Schriftwesen ggf. als zusätzlicher Nachweis (nicht über den alten
+    # hinweg) ausgeben, sofern eine Bemerkung oder Abweichung eingetragen ist.
+    schrift = competencies.get("schriftwesen", {})
+    has_schrift_changes = any(
+        isinstance(row, dict) and (
+            clean_text(row.get("bemerkung", ""))
+            or clean_text(row.get("status", "OK")) not in ("OK", "")
+        )
+        for row in schrift.values()
+    )
+    if has_schrift_changes:
+        extra = Document()
+        _add_section_heading(extra, "Schriftwesen – Ergänzung zur Doppel-BUV")
+        _add_schriftwesen_table(extra, protocol)
+        put_new_blocks(summary_heading._p, list(extra.element.body)[:-1])
+
+    buffer = BytesIO()
+    doc.save(buffer)
+    return buffer.getvalue()
