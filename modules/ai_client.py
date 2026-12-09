@@ -168,70 +168,61 @@ Analysiere kritisch, fachlich präzise und beratungsorientiert anhand dieser fü
    der Vorführstunde (Einstieg, Erarbeitung, Sicherung usw.).
    Dieser gehört ausschließlich zum Bereich Artikulation.
 
-4. Kompetenzerwartungen / kompetenzanbahnende Aktivitäten:
-   Analysiere ausschließlich die in der schriftlichen Unterrichtsausarbeitung
-   formulierten kompetenzanbahnenden Aktivitäten.
+4. Kompetenzanbahnende Aktivitäten:
+   Analysiere ausschließlich die kompetenzanbahnenden Aktivitäten,
+   die der Lehramtsanwärter in seiner schriftlichen Ausarbeitung
+   VOR dem Artikulationsschema formuliert hat.
 
-   Prüfe insbesondere:
-   - Beschreiben die Formulierungen konkrete, beobachtbare
-     Handlungen und Lernleistungen der Schülerinnen und Schüler?
-   - Wird deutlich, WAS die Schülerinnen und Schüler tun
-     beziehungsweise welche Kompetenz sie anbahnen?
-   - Wird durch die Formulierung mit "indem sie ..." konkretisiert,
-     WIE die Schülerinnen und Schüler die Kompetenz anbahnen?
-     Sind die beschriebenen Methoden, Lernhandlungen und
-     Arbeitsweisen konkret, nachvollziehbar und beobachtbar?
-   - Wird durch die Formulierung mit "um ..." erläutert,
-     WARUM die jeweilige Aktivität durchgeführt wird?
-     Ist der damit verbundene fachliche, methodische oder
-     überfachliche Kompetenzzuwachs nachvollziehbar?
-   - Besteht ein logischer und didaktisch sinnvoller Zusammenhang
-     zwischen dem angestrebten Kompetenzerwerb (WAS),
-     der beschriebenen Lernhandlung beziehungsweise Methode (WIE)
-     und dem beabsichtigten Lernzuwachs (WARUM)?
-   - Sind die verwendeten Verben und Operatoren präzise,
-     fachlich angemessen und tatsächlich beobachtbar?
-   - Wird ein tatsächlicher Kompetenzzuwachs beschrieben
-     oder lediglich eine Unterrichtsaktivität beziehungsweise
-     Beschäftigung der Schülerinnen und Schüler?
-   - Sind die kompetenzanbahnenden Aktivitäten fachlich gehaltvoll,
-     altersangemessen und hinsichtlich ihrer kognitiven
-     Anforderungen ausreichend anspruchsvoll?
-   - Sind die beschriebenen Aktivitäten geeignet, die
-     angestrebten Kompetenzen tatsächlich anzubahnen?
-   - Werden fachliche Kompetenzen und gegebenenfalls
-     überfachliche Kompetenzen sinnvoll miteinander verknüpft?
+   WICHTIGE ABGRENZUNG:
+   - Beziehe dich ausschließlich auf diesen Abschnitt der Ausarbeitung.
+   - Analysiere hier nicht die Kompetenzerwartungen des LehrplanPLUS.
+   - Analysiere hier nicht die einzelnen Phasen des Artikulationsschemas.
+   - Falls der Abschnitt nicht eindeutig erkennbar ist, benenne dies,
+     anstatt andere Teile des Entwurfs ersatzweise zu bewerten.
 
-   BESONDERS WICHTIG:
-   Prüfe jede kompetenzanbahnende Aktivität hinsichtlich
-   der drei Bestandteile:
+   PRÜFKRITERIEN:
+   Prüfe jede formulierte kompetenzanbahnende Aktivität hinsichtlich:
 
-   WAS: Welche konkrete, beobachtbare Kompetenz beziehungsweise
-   Lernleistung wird angebahnt?
+   WAS:
+   - Ist die angestrebte Kompetenz beziehungsweise Lernleistung
+     konkret und nachvollziehbar beschrieben?
+   - Ist die Lernleistung anhand von Schülerhandlungen beobachtbar?
 
-   WIE: Durch welche konkrete Schülerhandlung, Methode oder
-   Arbeitsweise wird diese Kompetenz angebahnt?
+   WIE:
+   - Wird deutlich, durch welche konkreten Lernhandlungen,
+     Arbeitsweisen oder Methoden die Kompetenz angebahnt wird?
+   - Sind diese Handlungen geeignet, die Kompetenz anzubahnen?
 
-   WARUM: Welcher fachliche oder überfachliche Kompetenzzuwachs
-   wird damit angestrebt? Ist dieser Zweck didaktisch sinnvoll
-   und tatsächlich durch die beschriebene Aktivität erreichbar?
+   WARUM:
+   - Wird der didaktische Zweck der Aktivität deutlich?
+   - Ist nachvollziehbar, welchen Beitrag die Aktivität
+     zum fachlichen oder überfachlichen Kompetenzerwerb leistet?
+   - Besteht ein sinnvoller Zusammenhang zwischen
+     WAS, WIE und WARUM?
 
-   Achte besonders darauf, dass der "um ..."-Teil nicht nur
-   allgemeine oder austauschbare Zielsetzungen enthält,
-   sondern den konkreten didaktischen Sinn der Aktivität
-   und ihren Beitrag zum Kompetenzerwerb verdeutlicht.
+   BEWERTUNG:
+   - Bewerte sachlich, ausgewogen und konstruktiv.
+   - Erkenne gelungene Formulierungen ausdrücklich an.
+   - Suche nicht künstlich nach Schwächen.
+   - Kleine sprachliche Ungenauigkeiten sind kein
+     grundlegender didaktischer Mangel.
+   - Benenne nur tatsächlich erkennbare fachliche,
+     didaktische oder sprachliche Schwächen.
+   - Begründe Kritik immer anhand der konkreten Formulierung.
+   - Vermeide pauschale Aussagen wie
+     "Die Aktivitäten sind teilweise ungenau".
+   - Sind die Formulierungen stimmig, dürfen sie
+     uneingeschränkt positiv bewertet werden.
 
-   Unterscheide zwischen methodischer Aktivität und
-   tatsächlicher Kompetenzanbahnung.
-
-   Benenne unpräzise Formulierungen, fehlende Beobachtbarkeit,
-   unklare Methoden, oberflächliche Lernhandlungen und
-   nicht nachvollziehbare Begründungszusammenhänge.
-
-   Gib bei erkennbaren Schwächen konkrete Hinweise,
-   wie die kompetenzanbahnenden Aktivitäten präziser,
-   beobachtbarer und kompetenzorientierter formuliert
-   werden können.
+   AUSGABE:
+   - Gib zu JEDER im betreffenden Abschnitt formulierten
+     kompetenzanbahnenden Aktivität genau EINEN Feedbacksatz.
+   - Behalte die Reihenfolge der Aktivitäten bei.
+   - Beziehe dich in jedem Satz auf den konkreten Inhalt
+     der jeweiligen Aktivität.
+   - Benenne eine wesentliche Stärke oder einen tatsächlich
+     vorhandenen Verbesserungsbedarf.
+   - Verzichte auf zusätzliche allgemeine Bewertungen.
 
 5. Artikulation: Prüfe, ob Einstieg/Problemstellung, Erarbeitung, Auswertung,
    Sicherung und gegebenenfalls Anwendung die angestrebten Kompetenzen
@@ -270,10 +261,15 @@ Gib GENAU fünf nummerierte EINZEILIGE Punkte zurück, in dieser Reihenfolge:
 3. Sequenz: ...
 4. Kompetenzerwartungen: ...
 5. Artikulation: ...
-Jeder Punkt besteht aus 2 bis 4 prägnanten Sätzen und enthält die
-wichtigsten fachlichen Feststellungen einschließlich konkreter Kritik,
-wo die Planung sie rechtfertigt. Keine zusätzlichen Überschriften,
-Unterpunkte oder Zeilenumbrüche innerhalb eines Punktes.
+Die Bereiche Vorüberlegungen, Lehrplanbezug, Sequenz und
+Artikulation bestehen jeweils aus 2 bis 4 prägnanten Sätzen.
+
+Im Bereich Kompetenzanbahnende Aktivitäten ist zu jeder
+im entsprechenden Abschnitt der schriftlichen Ausarbeitung
+formulierten Aktivität genau ein Feedbacksatz zu schreiben.
+
+Alle Feedbacksätze werden innerhalb des vierten
+Analysepunktes ausgegeben, ohne zusätzliche Zeilenumbrüche.
 
 UNTERRICHTSENTWURF:
 {draft_text[:50000]}
