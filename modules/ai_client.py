@@ -590,7 +590,7 @@ def _chat(prompt: str) -> str:
     client = get_client()
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-4.1",
         messages=[
             {
                 "role": "system",
