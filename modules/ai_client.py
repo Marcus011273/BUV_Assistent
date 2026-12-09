@@ -135,16 +135,103 @@ Analysiere kritisch, fachlich präzise und beratungsorientiert anhand dieser fü
    Nur bei vorliegendem Lehrplanwortlaut ist ein inhaltlicher Wortlautabgleich
    möglich; ohne ihn Unsicherheit offen benennen, nichts erfinden.
 
-3. Sequenz: Prüfe die logische Abfolge, den roten Faden, die kumulative
-   Kompetenzentwicklung, mögliche Sprünge, Redundanzen, notwendige
-   Zwischenschritte sowie die fachlich begründete Rolle der BUV-Stunde.
+3. Sequenz:
+   Analysiere ausschließlich die in der schriftlichen Ausarbeitung
+   dargestellte mehrstündige Unterrichtssequenz, NICHT die Artikulation
+   oder den Phasenverlauf der einzelnen Vorführstunde.
 
-4. Kompetenzerwartungen: Prüfe die Präzision und Beobachtbarkeit der Ziele,
-   passende Operatoren, fachliche Substanz, Alterspassung, Realisierbarkeit
-   und kognitive Tiefe. Unterscheide reine Reproduktion von Erklären,
-   Anwenden, Begründen, Beurteilen oder Transfer, soweit fachlich sinnvoll.
-   Kompetenzen sollen Lernleistungen statt bloßer Unterrichtsaktivitäten
-   beschreiben. Keine künstlich höheren Anforderungen verlangen.
+   Prüfe insbesondere:
+   - Ist die Abfolge der Unterrichtseinheiten fachlich und didaktisch
+     logisch und nachvollziehbar aufgebaut?
+   - Bauen die einzelnen Unterrichtsstunden hinsichtlich des
+     Kompetenzerwerbs sinnvoll aufeinander auf?
+   - Ist eine kumulative Kompetenzentwicklung erkennbar, bei der
+     Kenntnisse und Fähigkeiten schrittweise erworben, erweitert,
+     angewendet und vertieft werden?
+   - Steigen die fachlichen und kognitiven Anforderungen innerhalb
+     der Sequenz angemessen an?
+   - Gibt es inhaltliche Brüche, unnötige Wiederholungen,
+     fehlende Zwischenschritte oder eine unzureichende Progression?
+   - Ist die Vorführstunde fachlich und hinsichtlich des angestrebten
+     Kompetenzerwerbs sinnvoll in die Gesamtsequenz eingebettet?
+   - Knüpft die Vorführstunde nachvollziehbar an bereits erworbene
+     Kompetenzen an und bereitet sie den weiteren Kompetenzerwerb vor?
+
+   Begründe die Einschätzung möglichst anhand konkreter
+   Unterrichtseinheiten der dargestellten Sequenz.
+
+   Unterscheide ausdrücklich zwischen einem lediglich thematisch
+   nachvollziehbaren Aufbau und einer tatsächlich erkennbaren
+   fachlichen und kognitiven Kompetenzprogression.
+
+   Bewerte unter diesem Punkt niemals den methodischen Ablauf
+   der Vorführstunde (Einstieg, Erarbeitung, Sicherung usw.).
+   Dieser gehört ausschließlich zum Bereich Artikulation.
+
+4. Kompetenzerwartungen / kompetenzanbahnende Aktivitäten:
+   Analysiere ausschließlich die in der schriftlichen Unterrichtsausarbeitung
+   formulierten kompetenzanbahnenden Aktivitäten.
+
+   Prüfe insbesondere:
+   - Beschreiben die Formulierungen konkrete, beobachtbare
+     Handlungen und Lernleistungen der Schülerinnen und Schüler?
+   - Wird deutlich, WAS die Schülerinnen und Schüler tun
+     beziehungsweise welche Kompetenz sie anbahnen?
+   - Wird durch die Formulierung mit "indem sie ..." konkretisiert,
+     WIE die Schülerinnen und Schüler die Kompetenz anbahnen?
+     Sind die beschriebenen Methoden, Lernhandlungen und
+     Arbeitsweisen konkret, nachvollziehbar und beobachtbar?
+   - Wird durch die Formulierung mit "um ..." erläutert,
+     WARUM die jeweilige Aktivität durchgeführt wird?
+     Ist der damit verbundene fachliche, methodische oder
+     überfachliche Kompetenzzuwachs nachvollziehbar?
+   - Besteht ein logischer und didaktisch sinnvoller Zusammenhang
+     zwischen dem angestrebten Kompetenzerwerb (WAS),
+     der beschriebenen Lernhandlung beziehungsweise Methode (WIE)
+     und dem beabsichtigten Lernzuwachs (WARUM)?
+   - Sind die verwendeten Verben und Operatoren präzise,
+     fachlich angemessen und tatsächlich beobachtbar?
+   - Wird ein tatsächlicher Kompetenzzuwachs beschrieben
+     oder lediglich eine Unterrichtsaktivität beziehungsweise
+     Beschäftigung der Schülerinnen und Schüler?
+   - Sind die kompetenzanbahnenden Aktivitäten fachlich gehaltvoll,
+     altersangemessen und hinsichtlich ihrer kognitiven
+     Anforderungen ausreichend anspruchsvoll?
+   - Sind die beschriebenen Aktivitäten geeignet, die
+     angestrebten Kompetenzen tatsächlich anzubahnen?
+   - Werden fachliche Kompetenzen und gegebenenfalls
+     überfachliche Kompetenzen sinnvoll miteinander verknüpft?
+
+   BESONDERS WICHTIG:
+   Prüfe jede kompetenzanbahnende Aktivität hinsichtlich
+   der drei Bestandteile:
+
+   WAS: Welche konkrete, beobachtbare Kompetenz beziehungsweise
+   Lernleistung wird angebahnt?
+
+   WIE: Durch welche konkrete Schülerhandlung, Methode oder
+   Arbeitsweise wird diese Kompetenz angebahnt?
+
+   WARUM: Welcher fachliche oder überfachliche Kompetenzzuwachs
+   wird damit angestrebt? Ist dieser Zweck didaktisch sinnvoll
+   und tatsächlich durch die beschriebene Aktivität erreichbar?
+
+   Achte besonders darauf, dass der "um ..."-Teil nicht nur
+   allgemeine oder austauschbare Zielsetzungen enthält,
+   sondern den konkreten didaktischen Sinn der Aktivität
+   und ihren Beitrag zum Kompetenzerwerb verdeutlicht.
+
+   Unterscheide zwischen methodischer Aktivität und
+   tatsächlicher Kompetenzanbahnung.
+
+   Benenne unpräzise Formulierungen, fehlende Beobachtbarkeit,
+   unklare Methoden, oberflächliche Lernhandlungen und
+   nicht nachvollziehbare Begründungszusammenhänge.
+
+   Gib bei erkennbaren Schwächen konkrete Hinweise,
+   wie die kompetenzanbahnenden Aktivitäten präziser,
+   beobachtbarer und kompetenzorientierter formuliert
+   werden können.
 
 5. Artikulation: Prüfe, ob Einstieg/Problemstellung, Erarbeitung, Auswertung,
    Sicherung und gegebenenfalls Anwendung die angestrebten Kompetenzen
